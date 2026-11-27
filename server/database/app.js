@@ -9,12 +9,12 @@ const port = 3030;
 app.use(cors());
 app.use(require('body-parser').urlencoded({ extended: false }));
 
-const reviewsPath = fs.existsSync(path.join(__dirname, 'reviews.json'))
-  ? path.join(__dirname, 'reviews.json')
-  : path.join(__dirname, 'data', 'reviews.json');
-const dealershipsPath = fs.existsSync(path.join(__dirname, 'dealerships.json'))
-  ? path.join(__dirname, 'dealerships.json')
-  : path.join(__dirname, 'data', 'dealerships.json');
+const reviewsPath = fs.existsSync(path.join(__dirname, 'reviews.json')) ?
+  path.join(__dirname, 'reviews.json') :
+  path.join(__dirname, 'data', 'reviews.json');
+const dealershipsPath = fs.existsSync(path.join(__dirname, 'dealerships.json')) ?
+  path.join(__dirname, 'dealerships.json') :
+  path.join(__dirname, 'data', 'dealerships.json');
 
 const reviews_data = JSON.parse(fs.readFileSync(reviewsPath, 'utf8'));
 const dealerships_data = JSON.parse(fs.readFileSync(dealershipsPath, 'utf8'));
