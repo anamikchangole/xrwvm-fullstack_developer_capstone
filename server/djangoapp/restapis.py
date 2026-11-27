@@ -1,8 +1,11 @@
+import logging
 import os
 import requests
 from dotenv import load_dotenv
 
 load_dotenv()
+
+logger = logging.getLogger(__name__)
 
 backend_url = os.getenv('backend_url', default="http://localhost:3030")
 sentiment_analyzer_url = os.getenv(
@@ -17,12 +20,12 @@ def get_request(endpoint, **kwargs):
         for key, value in kwargs.items():
             params = params + key + "=" + value + "&"
     request_url = backend_url.rstrip('/') + endpoint + "?" + params
-    print("GET from {} ".format(request_url))
+    logger.debug("GET from %s", request_url)
     try:
         response = requests.get(request_url)
         return response.json()
     except Exception as err:
-        print(f"Network exception occurred: {err}")
+        logger.error("Network exception occurred: %s", err)
 
 
 def analyze_review_sentiments(text):
@@ -31,15 +34,13 @@ def analyze_review_sentiments(text):
         response = requests.get(request_url)
         return response.json()
     except Exception as err:
-        print(f"Unexpected {err=}, {type(err)=}")
-        print("Network exception occurred")
+        logger.error("Unexpected %r, %r", err, type(err))
 
 
 def post_review(data_dict):
     request_url = backend_url.rstrip('/') + "/insert_review"
     try:
         response = requests.post(request_url, json=data_dict)
-        print(response.json())
         return response.json()
     except Exception as err:
-        print(f"Network exception occurred: {err}")
+        logger.error("Network exception occurred: %s", err)
