@@ -35,4 +35,4 @@ def analyze_sentiment(input_txt):
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=int(os.environ.get("PORT", 5050)))
+    app.run(debug=False, port=int(os.environ.get("PORT", 5050)))
