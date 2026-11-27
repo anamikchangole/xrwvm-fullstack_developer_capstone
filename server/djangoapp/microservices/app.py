@@ -19,19 +19,15 @@ def home():
 @app.get('/analyze/<input_txt>')
 def analyze_sentiment(input_txt):
     scores = sia.polarity_scores(input_txt)
-    print(scores)
     pos = float(scores['pos'])
     neg = float(scores['neg'])
     neu = float(scores['neu'])
     res = "positive"
-    print("pos neg neu ", pos, neg, neu)
     if neg > pos and neg > neu:
         res = "negative"
     elif neu > neg and neu > pos:
         res = "neutral"
-    res = json.dumps({"sentiment": res})
-    print(res)
-    return res
+    return json.dumps({"sentiment": res})
 
 
 if __name__ == "__main__":
