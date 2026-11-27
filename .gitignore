@@ -1,0 +1,10 @@
+djangoenv/
+__pycache__/
+*.pyc
+db.sqlite3
+node_modules/
+server/frontend/build/
+.DS_Store
+submissions/
+.local_mongo/
+.local_logs/

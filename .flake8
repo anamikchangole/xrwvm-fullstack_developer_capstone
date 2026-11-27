@@ -1,0 +1,6 @@
+[flake8]
+exclude =
+    migrations,
+    djangoenv,
+    node_modules,
+    __pycache__
